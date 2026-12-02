@@ -22,12 +22,12 @@ $etag_filename = "rbenv-ETag.txt"
 $remote_etag_filename = "remote-rbenv-ETag.txt"
 
 if ($config -eq "cn") {
-              $repo = "https://gitee.com/RubyMetric/rbenv-for-windows"
+              $repo = "https://gitee.com/TrueObject/rbenv-for-windows"
        $dld_bin_msg = "从 Gitee 下载预编译二进制文件... "
       $dld_etag_msg_when_comparing = "检查仓库中的 $remote_etag_filename... "
      $dld_etag_msg_when_missing = "设置本地 $etag_filename... "
 } else {
-              $repo = "https://github.com/RubyMetric/rbenv-for-windows"
+              $repo = "https://github.com/TrueObject/rbenv-for-windows"
        $dld_bin_msg = "Downloading pre-compiled binaries from GitHub... "
       $dld_etag_msg_when_comparing = "Checking $remote_etag_filename from the repository... "
      $dld_etag_msg_when_missing = "Setting local $etag_filename... "

@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased](#) (2026-11-26)
+## [Unreleased](#) (2026-12-28)
+
+### Bug fixes:
+
+- Fix bug of behavior of `ConvertFrom-Json` in Windows PowerShell 5.1 [Gitee#1](https://gitee.com/TrueObject/rbenv-for-windows/pulls/1)
 
 <br>
 

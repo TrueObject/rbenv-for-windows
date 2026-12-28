@@ -316,8 +316,13 @@ function remove_ruby_registry_info($version) {
 #
 function get_expected_sha256($version, $architecture, $checksum_column) {
     $versions_file = "$PSScriptRoot\..\share\versions-for-$architecture.json"
-    $version_info = Get-Content -LiteralPath $versions_file -Raw |
-        ConvertFrom-Json |
+
+    # Windows PowerShell 5.1 hands the whole JSON array to the next pipeline
+    # stage as ONE object, so `... | ConvertFrom-Json | Where-Object` would
+    # filter against the array itself and let every entry pass. Materialize
+    # the array first so the filter sees one entry at a time.
+    $all_versions = Get-Content -LiteralPath $versions_file -Raw | ConvertFrom-Json
+    $version_info = $all_versions |
         Where-Object { $_.version -eq $version } |
         Select-Object -First 1
 
@@ -329,7 +334,8 @@ function get_expected_sha256($version, $architecture, $checksum_column) {
     if ($version -eq 'head' -and $null -eq $expected) {
         return $null
     }
-    if ([string]::IsNullOrWhiteSpace($expected) -or $expected -notmatch '^[0-9a-fA-F]{64}$') {
+    # Must be exactly one 64-char hex string (never a list of them)
+    if ($expected -isnot [string] -or $expected -notmatch '^[0-9a-fA-F]{64}$') {
         abort "rbenv: no valid $checksum_column checksum for Ruby '$version' ($architecture)"
     }
 

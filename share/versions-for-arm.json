@@ -5,6 +5,11 @@
     "devkit_sha256": null
   },
   {
+    "version": "4.1.0-1",
+    "sha256": "42e5ff86f3f15838e505ad7ea98852cdf4d0433b0d6101da0d532f61ba2f850c",
+    "devkit_sha256": "3e146d9cdb6c0e17133edbab0363cb1a3522edcddaa3cee73634927329b0b53d"
+  },
+  {
     "version": "4.0.10-1",
     "sha256": "ddb276f02e9b5e9c8226ee78b2cd11d8475acd6132347da7ea918fb6c674d5cb",
     "devkit_sha256": "b58548db3f7eeb417009042ae4515a207760a9e75efbd000f47618e707e57cd1"
